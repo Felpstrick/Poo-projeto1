@@ -289,6 +289,8 @@ public class TelaJogo extends javax.swing.JInternalFrame {
             
             txtTitulo.setText(meuJogo.getTitulo());
             txtGenero.setText(meuJogo.getGenero());
+            cmbEstudio.setSelectedItem(meuJogo.getEstudio());
+            cmbDistribuidora.setSelectedItem(meuJogo.getDistribuidora());
             
             
             btnSalvar.setEnabled(false);
@@ -301,6 +303,9 @@ public class TelaJogo extends javax.swing.JInternalFrame {
         //Atualizar as informações do objeto meuCliente
         meuJogo.setTitulo(txtTitulo.getText());
         meuJogo.setGenero(txtGenero.getText());
+        
+        meuJogo.setDistribuidora((Distribuidora) cmbDistribuidora.getSelectedItem());
+        meuJogo.setEstudio((Estudio) cmbEstudio.getSelectedItem());
         
         
         JogoDAO dao = new JogoDAO();

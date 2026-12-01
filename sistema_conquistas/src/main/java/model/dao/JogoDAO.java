@@ -103,6 +103,12 @@ public class JogoDAO {
                 e.setGenero(rs.getString("genero"));
                 e.setData_lancamento(rs.getDate("data_lancamento"));
                 
+                EstudioDAO daoEstudio = new EstudioDAO();
+                Estudio es = daoEstudio.read(rs.getInt("id_estudio"));
+                e.setEstudio(es);
+                
+                e.setDistribuidora(new DistribuidoraDAO().read(rs.getInt("id_distribuidora")));
+                
                 return e;
             }
         }
@@ -121,12 +127,14 @@ public class JogoDAO {
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
         try{
-            String query = "UPDATE jogo SET titulo = ?, genero = ?, data_lancamento = ? WHERE id_jogo = ?";
+            String query = "UPDATE jogo SET titulo = ?, genero = ?, data_lancamento = ?, id_estudio = ?, id_distribuidora = ? WHERE id_jogo = ?";
             stmt = con.prepareStatement(query);
             stmt.setString(1, e.getTitulo());
             stmt.setString(2, e.getGenero());
             stmt.setDate(3, e.getData_lancamento());
-            stmt.setInt(4, e.getId());
+            stmt.setInt(4, e.getEstudio().getId());
+            stmt.setInt(5, e.getDistribuidora().getId());
+            stmt.setInt(6, e.getId());
             
             stmt.executeUpdate();
             
